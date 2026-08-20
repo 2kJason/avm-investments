@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVM Investments Pty Ltd</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f7fa;
+  color: #222;
+}
+
+/* =========================
+   TEMPORARY POINT INDUSTRIES COVER
+   ========================= */
+
+#splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+#splash .zoom-bg {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  background:
+    radial-gradient(circle at center, #242424 0%, #080808 45%, #000 100%);
+  animation: slowZoom 6s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.18);
+  }
+}
+
+#splash .content {
+  position: relative;
+  z-index: 10;
+  animation: coverFade 1.2s ease;
+}
+
+@keyframes coverFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#splash .cursive-logo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 95px;
+  color: #ffc107;
+  margin: 0;
+  text-shadow: 0 0 15px rgba(255,193,7,0.6);
+}
+
+#splash .pi-sub {
+  font-size: 14px;
+  letter-spacing: 6px;
+  color: #aaa;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+}
+
+#splash h1 {
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+#splash h2 {
+  font-size: 18px;
+  color: #ffc107;
+  border: none;
+  margin: 8px 0 25px;
+}
+
+#splash button {
+  background: white;
+  color: #000;
+  border: none;
+  padding: 13px 30px;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+#splash button:hover {
+  background: #ffc107;
+  transform: scale(1.05);
+}
+
+/* =========================
+   MAIN WEBSITE
+   ========================= */
+
+header {
+  background: #0a3d62;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* AVM LOGO */
+
+.avm-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.avm-circle {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  border: 4px solid #ffc107;
+  background: linear-gradient(145deg, #0f527f, #062b47);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow:
+    0 0 15px rgba(255,193,7,0.25),
+    inset 0 0 15px rgba(0,0,0,0.4);
+}
+
+.avm-circle::before {
+  content: "";
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,193,7,0.5);
+}
+
+.avm-text {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #ffc107;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.avm-pty {
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  color: white;
+}
+
+header h1 {
+  display: none;
+}
+
+nav a {
+  margin: 0 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #0a3d62;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+input,
+textarea,
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button.submit-btn {
+  background: #0a3d62;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.interest-badge {
+  background: #0a3d62;
+  color: #ffc107;
+  padding: 10px;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: bold;
+  margin: 10px 0;
+  border: 1px solid #ffc107;
+}
+
+.tab {
+  display: none;
+}
+
+.tab.active {
+  display: block;
+}
+
+.history-box {
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+.pending {
+  border-left: 5px solid #ffc107;
+}
+
+.view-btn {
+  background: #0a3d62;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  width: auto;
+  cursor: pointer;
+  margin: 5px 5px 0 0;
+  font-size: 14px;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  width: auto;
+  cursor: pointer;
+  margin: 5px 5px 0 0;
+  font-size: 14px;
+}
+
+.clear-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  width: auto;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0a3d62;
+  margin: 10px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0a3d62;
+  color: #ffc107;
+  font-family: 'Great Vibes', cursive;
+  font-size: 50px;
+}
+
+.disclaimer {
+  background: #fff3cd;
+  border: 1px solid #ffeeba;
+  padding: 12px;
+  border-radius: 4px;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.success-msg {
+  background: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border-radius: 4px;
+  display: none;
+  margin-bottom: 15px;
+}
+
+#docModal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+}
+
+#docModal img {
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 8px;
+  background: white;
+  padding: 5px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TEMPORARY COVER -->
+
+<div id="splash" onclick="enterSite()">
+  <div class="zoom-bg"></div>
+
+  <div class="content">
+    <div class="cursive-logo">PI</div>
+
+    <div class="pi-sub">
+      POINT INDUSTRIES
+    </div>
+
+    <h1>Made by Point Industries</h1>
+
+    <h2>
+      Co-Founder: Amahle Mbutho
+    </h2>
+
+    <button onclick="enterSite(); event.stopPropagation();">
+      Enter
+    </button>
+  </div>
+</div>
+
+<!-- DOCUMENT VIEWER -->
+
+<div id="docModal" onclick="this.style.display='none'">
+  <img id="modalImg" src="">
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="mainSite" style="display:none;">
+
+<header>
+
+  <!-- AVM LOGO -->
+  <div class="avm-logo">
+
+    <div class="avm-circle">
+      <div class="avm-text">AVM</div>
+    </div>
+
+    <div class="avm-pty">
+      PTY LTD
+    </div>
+
+  </div>
+
+  <nav>
+    <a onclick="showTab('apply')">Apply</a>
+    <a onclick="showTab('notifications')">Notifications</a>
+    <a onclick="showTab('profile')">Profile</a>
+  </nav>
+
+</header>
+
+<div class="container">
+
+  <div id="apply" class="tab active">
+
+    <h2>Request a Loan</h2>
+
+    <div class="interest-badge">
+      40% Interest - T&C's Apply
+    </div>
+
+    <div id="success" class="success-msg">
+      ✅ Application Sent! We emailed Amahlembutho0@gmail.com.
+    </div>
+
+    <form
+      id="loanForm"
+      action="https://formsubmit.co/Amahlembutho0@gmail.com"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+
+      <input type="hidden" name="_subject" value="New Loan Application - 40% Interest">
+      <input type="hidden" name="_captcha" value="false">
+
+      <label>Full Name</label>
+      <input type="text" id="name" name="Full Name" required>
+
+      <label>Email</label>
+      <input type="email" id="email" name="Applicant Email" required>
+
+      <label>Phone / WhatsApp</label>
+      <input type="tel" id="whatsapp" name="WhatsApp Number" required>
+
+      <label>Loan Amount (ZAR)</label>
+      <input type="number" id="amount" name="Loan Amount" required>
+
+      <label>Why do you want this loan?</label>
+      <textarea id="reason" name="Reason for Loan" rows="4" required></textarea>
+
+      <label>Upload Supporting Document</label>
+      <input
+        type="file"
+        id="docInput"
+        name="Supporting Document"
+        accept="image/*"
+        required
+      >
+
+      <button type="submit" class="submit-btn">
+        Submit Application (40% Interest)
+      </button>
+
+    </form>
+
+  </div>
+
+  <div id="notifications" class="tab">
+
+    <h2>Loan History & Notifications</h2>
+
+    <button class="clear-btn" onclick="clearAllHistory()">
+      Clear All History
+    </button>
+
+    <div id="historyList">
+      No applications yet.
+    </div>
+
+  </div>
+
+  <div id="profile" class="tab">
+
+    <h2>Your Profile</h2>
+
+    <div id="profileContent">
+      <p>No profile yet. Submit a loan application first.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  Contact: Amahlembutho0@gmail.com | 40% Interest | © 2026 AVM Investments
+</footer>
+
+</div>
+
+<script>
+
+function enterSite(){
+  document.getElementById('splash').style.display='none';
+  document.getElementById('mainSite').style.display='block';
+}
+
+setTimeout(enterSite, 4000);
+
+function showTab(id){
+
+  document.querySelectorAll('.tab')
+    .forEach(t => t.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+
+  if(id === 'notifications')
+    loadHistory();
+
+  if(id === 'profile')
+    loadProfile();
+}
+
+function viewDoc(i){
+
+  let h = JSON.parse(
+    localStorage.getItem('loanHistory') || '[]'
+  );
+
+  document.getElementById('modalImg').src = h[i].docData;
+
+  document.getElementById('docModal').style.display = 'flex';
+}
+
+function deleteOne(i){
+
+  if(!confirm("Delete this application?"))
+    return;
+
+  let h = JSON.parse(
+    localStorage.getItem('loanHistory') || '[]'
+  );
+
+  h.splice(i,1);
+
+  localStorage.setItem(
+    'loanHistory',
+    JSON.stringify(h)
+  );
+
+  loadHistory();
+  loadProfile();
+}
+
+function clearAllHistory(){
+
+  if(!confirm("Clear ALL loan history?"))
+    return;
+
+  localStorage.removeItem('loanHistory');
+  localStorage.removeItem('userProfile');
+
+  loadHistory();
+  loadProfile();
+}
+
+document.getElementById('loanForm')
+.addEventListener('submit', function(e){
+
+  e.preventDefault();
+
+  let file =
+    document.getElementById('docInput').files[0];
+
+  let r = new FileReader();
+
+  r.onload = function(ev){
+
+    let app = {
+
+      name:
+        document.getElementById('name').value,
+
+      email:
+        document.getElementById('email').value,
+
+      whatsapp:
+        document.getElementById('whatsapp').value,
+
+      amount:
+        document.getElementById('amount').value,
+
+      reason:
+        document.getElementById('reason').value,
+
+      date:
+        new Date().toLocaleString(),
+
+      status:
+        "Pending",
+
+      docData:
+        ev.target.result,
+
+      docName:
+        file ? file.name : ''
+    };
+
+    let h = JSON.parse(
+      localStorage.getItem('loanHistory') || '[]'
+    );
+
+    h.unshift(app);
+
+    localStorage.setItem(
+      'loanHistory',
+      JSON.stringify(h)
+    );
+
+    let profile = {
+
+      name: app.name,
+      email: app.email,
+      whatsapp: app.whatsapp,
+      lastAmount: app.amount
+
+    };
+
+    localStorage.setItem(
+      'userProfile',
+      JSON.stringify(profile)
+    );
+
+    document.getElementById('success')
+      .style.display = 'block';
+
+    setTimeout(() => {
+      document.getElementById('loanForm').submit();
+    }, 500);
+
+  };
+
+  if(file)
+    r.readAsDataURL(file);
+
+});
+
+function loadHistory(){
+
+  let h = JSON.parse(
+    localStorage.getItem('loanHistory') || '[]'
+  );
+
+  let html = h.length
+    ? ''
+    : '<p>No applications yet.</p>';
+
+  h.forEach((app,i) => {
+
+    html += `
+
+      <div class="history-box pending">
+
+        <h3>
+          R${app.amount} - ${app.name}
+        </h3>
+
+        <p>
+          <b>Date:</b> ${app.date}
+        </p>
+
+        <p>
+          <b>Email:</b> ${app.email}
+        </p>
+
+        <p>
+          <b>WhatsApp:</b> ${app.whatsapp}
+        </p>
+
+        <p>
+          <b>Status:</b>
+          ${app.status} - 40% Interest
+        </p>
+
+        <button
+          class="view-btn"
+          onclick="viewDoc(${i})"
+        >
+          View Document
+        </button>
+
+        <button
+          class="delete-btn"
+          onclick="deleteOne(${i})"
+        >
+          Delete
+        </button>
+
+      </div>
+
+    `;
+
+  });
+
+  document.getElementById('historyList')
+    .innerHTML = html;
+}
+
+function loadProfile(){
+
+  let profile = JSON.parse(
+    localStorage.getItem('userProfile')
+  );
+
+  let div =
+    document.getElementById('profileContent');
+
+  if(!profile){
+
+    div.innerHTML =
+      '<p>No profile yet. Submit a loan application first.</p>';
+
+    return;
+  }
+
+  let initials =
+    profile.name
+      .split(' ')
+      .map(n => n[0])
+      .join('')
+      .substring(0,2)
+      .toUpperCase();
+
+  div.innerHTML = `
+
+    <div class="profile-img">
+      ${initials}
+    </div>
+
+    <label>Full Name</label>
+    <input
+      type="text"
+      value="${profile.name}"
+      readonly
+    >
+
+    <label>Email (from loan form)</label>
+    <input
+      type="email"
+      value="${profile.email}"
+      readonly
+    >
+
+    <label>WhatsApp Number (from loan form)</label>
+    <input
+      type="text"
+      value="${profile.whatsapp}"
+      readonly
+    >
+
+    <label>Last Loan Amount</label>
+    <input
+      type="text"
+      value="R${profile.lastAmount} - 40% Interest"
+      readonly
+    >
+
+  `;
+}
+
+</script>
+
+</body>
+</html>
